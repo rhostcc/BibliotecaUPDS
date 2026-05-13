@@ -5,11 +5,9 @@ namespace BibliotecaUPDS.Controllers
 {
     public class BibliotecarioController : Controller
     {
-        public List<Bibliotecario> Bibliotecarios;
         public BibliotecarioController()
         {
-            Bibliotecarios = new List<Bibliotecario>();
-            Bibliotecarios.Add(new Bibliotecario()
+            Repositorios.OrigenDatos.ListaBibliotecarios.Add(new Bibliotecario()
             {
                 Nombre = "Juan",
                 CI = 12345,
@@ -22,7 +20,7 @@ namespace BibliotecaUPDS.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            ViewData["ListaBibliotecarios"] = "Lista de bibliotecarios";
+            ViewData["ListaLibros"] = Repositorios.OrigenDatos.ListaLibros;
             return View();
         }
     }
