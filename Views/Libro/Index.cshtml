@@ -1,0 +1,30 @@
+﻿@{
+    var listaLibros = ViewBag.listaLibros as List<Libro>;
+}
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Titulo</th>
+      <th scope="col">ISBN</th>
+      <th scope="col">SIGTOP</th>
+      <th scope="col">NOMBRE</th>
+      <th scope="col">CI</th>
+      <th scope="col">CORREO</th>
+      <th scope="col">NACIONALIDAD</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach(Libro libro in listaLibros)
+    {
+        <tr>
+            <td>@libro.Titulo</td>
+            <td>@libro.ISBN</td>
+            <td>@libro.SigTop</td>
+            <td>@libro.Autores[0].Nombre</td>
+            <td>@libro.Autores[0].CI</td>
+            <td>@libro.Autores[0].Correo</td>
+            <td>@libro.Autores[0].Nacionalidad</td>
+        </tr>  
+    }
+  </tbody>
+</table>
