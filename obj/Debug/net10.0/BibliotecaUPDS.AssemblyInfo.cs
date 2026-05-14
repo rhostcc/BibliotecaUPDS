@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BibliotecaUPDS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+01506f675ccb06d2eeb75ae1fd23894fbb411ad5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65c7e8386299c8242f9c8e35639c40936748b866")]
 [assembly: System.Reflection.AssemblyProductAttribute("BibliotecaUPDS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BibliotecaUPDS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,17 +1,29 @@
 ﻿
 
-<form asp-action="Crear">
+
+@using BibliotecaUPDS.ViewModels
+@model LibroViewModel
+
+
+<form asp-action="Crear" method="post">
     <div class="mb-3">
-        <label for="exampleFormControlInput1" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+        <label asp-for="Titulo" class="form-label">Titulo</label>
+        <input asp-for="Titulo" class="form-control" placeholder="Ingresar titulo">
     </div>
     <div class="mb-3">
-        <label for="exampleFormControlInput1" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+        <label asp-for="ISBN" class="form-label">ISBN</label>
+        <input asp-for="ISBN" class="form-control" placeholder="Ingresar ISBN">
     </div>
     <div class="mb-3">
-        <label for="exampleFormControlInput1" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+        <label asp-for="SigTop" class="form-label">SigTop</label>
+        <input asp-for="SigTop" class="form-control" placeholder="Ingresar Signatura topografica">
     </div>
-    <input type="submit" value="Enviar">
+    <div class="mb-3">
+        <label class="form-label">Seleccionar Autor</label>
+        <select class="form-select" asp-for="AutorCI" asp-items="Model.Autores">
+            <option value="">Seleccione un Autor</option>
+        </select>
+    </div>
+
+    <input type="submit" value="Crear libro" class="btn btn-success">
 </form>

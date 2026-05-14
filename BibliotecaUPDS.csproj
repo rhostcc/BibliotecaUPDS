@@ -9,6 +9,7 @@
   <ItemGroup>
     <Folder Include="Interfaces\" />
     <Folder Include="Repositorios\" />
+    <Folder Include="ViewModels\" />
     <Folder Include="Views\Bibliotecario\" />
     <Folder Include="Views\Libro\" />
   </ItemGroup>

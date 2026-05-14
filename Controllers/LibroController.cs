@@ -1,5 +1,7 @@
 using BibliotecaUPDS.Models;
+using BibliotecaUPDS.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BibliotecaUPDS.Controllers
 {
@@ -15,14 +17,36 @@ namespace BibliotecaUPDS.Controllers
         [HttpGet]
         public ActionResult Crear()
         {
-            return View();
+            var viewModel = new LibroViewModel
+            {
+                Titulo = "",
+                ISBN = "",
+                SigTop = "",
+                Autores = Repositorios.OrigenDatos.ListaAutores.Select(
+                    a => new SelectListItem
+                    {
+                        Value = $"{a.CI}",
+                        Text = $"{a.Nombre} | {a.CI} | {a.Correo}"
+                    }
+                ).ToList()
+            };
+            return View(viewModel);
         }
         [HttpPost]
-        public ActionResult Crear(Libro libro)
+        public ActionResult Crear(LibroViewModel libroViewModel)
         {
-            // Crear nuevo libro
-            // Agregar a la lista de libros
-            return View();
+            Autor autorSeleccionado = Repositorios.OrigenDatos.ListaAutores.FirstOrDefault(
+                a => a.CI == libroViewModel.AutorCI
+            );
+            Libro nuevoLibro = new Libro()
+            {
+                Titulo = libroViewModel.Titulo,  
+                ISBN = libroViewModel.ISBN,  
+                SigTop = libroViewModel.SigTop,
+                Autores = new List<Autor>() { autorSeleccionado }
+            };
+            Repositorios.OrigenDatos.ListaLibros.Add(nuevoLibro);
+            return RedirectToAction(nameof(Index));
         }
     }
 }

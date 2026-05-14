@@ -1,6 +1,11 @@
 ﻿@{
     var listaLibros = ViewBag.listaLibros as List<Libro>;
 }
+
+
+<a href="@Url.Action("Crear", "Libro")" class="btn btn-primary">
+  Crear nuevo Libro
+</a>
 <table class="table">
   <thead>
     <tr>
